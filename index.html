@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager (Vanilla JS)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <h1>Task Manager</h1>
+      <p class="subtitle">Vanilla JavaScript • CRUD • OOP • DOM • Events</p>
+    </div>
+
+    <button id="themeToggle" class="btn secondary" aria-label="Toggle theme">
+      🌙 Dark
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Controls -->
+    <section class="controls card">
+      <div class="controls-row">
+        <div class="control">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="text" placeholder="Search title or description..." />
+        </div>
+
+        <div class="control">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="all">All</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="createdDesc">Newest</option>
+            <option value="createdAsc">Oldest</option>
+            <option value="priorityDesc">Priority (High → Low)</option>
+            <option value="priorityAsc">Priority (Low → High)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="card">
+      <h2 id="formTitle">Add Task</h2>
+
+      <form id="taskForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="titleInput">Title *</label>
+            <input id="titleInput" type="text" placeholder="e.g., Submit assignment" />
+            <small class="error" id="titleError"></small>
+          </div>
+
+          <div class="field">
+            <label for="priorityInput">Priority *</label>
+            <select id="priorityInput">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="categoryInput">Category *</label>
+            <select id="categoryInput">
+              <option value="Personal">Personal</option>
+              <option value="Work" selected>Work</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="descInput">Description *</label>
+            <textarea id="descInput" rows="3" placeholder="Add details..."></textarea>
+            <small class="error" id="descError"></small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveBtn">➕ Add Task</button>
+          <button type="button" class="btn secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Task List -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Tasks</h2>
+        <span id="taskCount" class="pill">0</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state">No tasks yet — add one above ✅</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Built with vanilla JavaScript (no frameworks). Theme & tasks persist via localStorage.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
